@@ -1,0 +1,15 @@
+# Build output
+backend/target/
+target/
+
+# Logs
+*.log
+
+# Secrets and local config
+.env
+*.env
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/

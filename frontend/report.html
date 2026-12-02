@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; color: #222; }
+    h1 { color: #1a3c6e; margin-bottom: 4px; }
+    .meta { color: #666; margin-bottom: 20px; }
+    .actions { margin-bottom: 16px; display: flex; gap: 8px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; font-size: 13px; }
+    th { background: #1a73e8; color: #fff; }
+    tr:nth-child(even) { background: #f3f8ff; }
+    button { padding: 8px 14px; border: none; background: #1a73e8; color: #fff; border-radius: 6px; cursor: pointer; }
+    @media print { .actions { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button id="dl-pdf">Download PDF</button>
+    <button id="dl-csv">Download CSV</button>
+    <button onclick="window.print()">Print</button>
+  </div>
+
+  <div id="report-area">
+    <h1>City Weather Report</h1>
+    <div class="meta" id="meta"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>City</th><th>Country</th><th>Temp (&deg;C)</th><th>Feels like (&deg;C)</th>
+          <th>Humidity (%)</th><th>Pressure (hPa)</th><th>Wind (m/s)</th><th>Conditions</th><th>Searched at</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
